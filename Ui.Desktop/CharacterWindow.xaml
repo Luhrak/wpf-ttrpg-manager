@@ -1,0 +1,165 @@
+﻿<Window x:Class="De.HsFlensburg.ClientApp002.Ui.Desktop.CharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De.HsFlensburg.ClientApp002.Ui.Desktop"
+        xmlns:viewModels="clr-namespace:De.HsFlensburg.ClientApp002.Logic.Ui.ViewModels;assembly=Logic.Ui"
+        mc:Ignorable="d"
+        Title="Character Sheet" 
+        Width="500" 
+        Height="600" 
+        KeyDown="Window_KeyDown"
+        >
+
+
+    <Window.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}"
+                 Path="TheCharacterWindowViewModel"></Binding>
+    </Window.DataContext>
+
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <UniformGrid Grid.Row="0" Columns="2">
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Name</Label>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.Name}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Folk</Label>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.Folk.Name}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Class</Label>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.Role.Name}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Level</Label>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.Role.Level}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Speed</Label>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.Folk.Speed}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Health</Label>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" 
+                            VerticalAlignment="Center" 
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    <Label VerticalAlignment="Center" 
+                           Content="{Binding SelectedCharacter.Role.Health.Current}" 
+                           Padding="0,5,0,5"/>
+                    <Label VerticalAlignment="Center" Content="/" Padding="0,5,0,5"/>
+                    <Label VerticalAlignment="Center" 
+                           Content="{Binding SelectedCharacter.Role.Health.Max}" 
+                           Padding="0,5,0,5"/>
+                </StackPanel>
+            </UniformGrid>
+
+
+        </UniformGrid>
+
+        <UniformGrid Grid.Row="1" Columns="1">
+            <Label VerticalAlignment="Center" HorizontalAlignment="Left">Skills</Label>
+            <UniformGrid Columns="6" Rows="1">
+                <Button Command="{Binding RollStrengthCommand}">STR</Button>
+                <Button Command="{Binding RollDexterityCommand}">DEX</Button>
+                <Button Command="{Binding RollConstitutionCommand}">CON</Button>
+                <Button Command="{Binding RollIntelligenceCommand}">INT</Button>
+                <Button Command="{Binding RollWisdomCommand}">WIS</Button>
+                <Button Command="{Binding RollCharismaCommand}">CHA</Button>
+            </UniformGrid>
+
+            <UniformGrid Columns="12" Rows="1">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Strength}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.StrengthModifer}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Dexterity}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.DexterityModifer}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Constitution}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.ConstitutionModifer}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Intelligence}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.IntelligenceModifer}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Wisdom}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.WisdomModifer}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right" 
+                       Content="{Binding SelectedCharacter.Skills.Charisma}"/>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Left" 
+                       Content="{Binding SelectedCharacter.Skills.CharismaModifer}"/>
+            </UniformGrid>
+
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Roll result:</Label>
+                <Label VerticalAlignment="Center" Content="" Padding="0,5,0,5"/>
+                <Label VerticalAlignment="Center" Content="{Binding SelectedCharacter.RollResult}"/>
+            </StackPanel>
+        </UniformGrid>
+
+        <Label Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Left">Abilities</Label>
+        <DataGrid Grid.Row="3"
+          Name="MyCharacterGrid"
+          ItemsSource="{Binding Path=SelectedCharacter.Abilites}" 
+          AutoGenerateColumns="False"
+          IsReadOnly="True">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Level" Binding="{Binding UnlockLvl}" />
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                <DataGridTextColumn Header="Effect" Binding="{Binding Effect}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Left">Items</Label>
+        <DataGrid Grid.Row="5"
+          Name="MyInventoryGrid"
+          ItemsSource="{Binding Path=SelectedCharacter.Items}" 
+          AutoGenerateColumns="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Count" Binding="{Binding Count}" />
+                <DataGridTextColumn Header="Item" Binding="{Binding Name}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+        <UniformGrid Grid.Row="6" Columns="1">
+            <UniformGrid Columns="2">
+                <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">Amount:</Label>
+                <TextBox Text="{Binding HealhIncrement}"></TextBox>
+            </UniformGrid>
+            <Button Command="{Binding IncrementHealthCommand}">Update Health by Ammount</Button>
+            </UniformGrid>
+            <UniformGrid Columns="2">
+                <Button Command="{Binding ExportPDFCommand}">Export PDF</Button>
+                <Button Command="{Binding LevelUpCommand}">Level Up</Button>
+            </UniformGrid>
+        </UniformGrid>
+    </Grid>
+</Window>

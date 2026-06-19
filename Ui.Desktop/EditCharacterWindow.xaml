@@ -1,0 +1,90 @@
+﻿<Window x:Class="De.HsFlensburg.ClientApp002.Ui.Desktop.EditCharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De.HsFlensburg.ClientApp002.Ui.Desktop"
+        xmlns:viewModels="clr-namespace:De.HsFlensburg.ClientApp002.Logic.Ui.ViewModels;assembly=Logic.Ui"
+        mc:Ignorable="d"
+        Title="Edit Character" 
+        Width="400" 
+        Height="400" 
+        KeyDown="Window_KeyDown"
+        >
+
+
+    <Window.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}"
+                 Path="TheEditCharacterWindowViewModel"></Binding>
+    </Window.DataContext>
+
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <UniformGrid Grid.Row="0" Columns="1">
+            <UniformGrid Columns="2">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Right">Name</Label>
+                <TextBox Text="{Binding Name}" VerticalAlignment="Center"></TextBox>
+            </UniformGrid>
+
+            <UniformGrid Columns="3">
+                <Label Content="Replace Folk:" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <ComboBox x:Name="FolkComboBox" 
+                                ItemsSource="{Binding Path=AvailableFolks}" 
+                                SelectedItem="{Binding Folk, Mode=TwoWay}"
+                                DisplayMemberPath="Name" 
+                                VerticalAlignment="Center"/>
+
+                <Button Content="New Folk" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                            Command="{Binding OpenNewFolkWindowCommand}"/>
+            </UniformGrid>
+
+            <UniformGrid Columns="3">
+                <Label Content="Replace Class" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <ComboBox x:Name="RoleComboBox" 
+                                ItemsSource="{Binding Path=AvailableRoles}" 
+                                SelectedItem="{Binding Role, Mode=TwoWay}"
+                                DisplayMemberPath="Name" 
+                                VerticalAlignment="Center"/>
+
+                <Button Content="New Class" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                            Command="{Binding OpenNewRoleWindowCommand}"/>
+            </UniformGrid>
+        </UniformGrid>
+
+
+
+        <UniformGrid Grid.Row="1" Columns="1">
+            <Label VerticalAlignment="Center" HorizontalAlignment="Left">Skills</Label>
+            <UniformGrid Columns="6" Rows="1">
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">STR</Label>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">DEX</Label>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">CON</Label>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">INT</Label>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">WIS</Label>
+                <Label VerticalAlignment="Center" HorizontalAlignment="Center">CHA</Label>
+            </UniformGrid>
+
+            <UniformGrid Columns="6" Rows="1">
+                <TextBox Text="{Binding SelectedCharacter.Skills.Strength}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SelectedCharacter.Skills.Dexterity}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SelectedCharacter.Skills.Constitution}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SelectedCharacter.Skills.Intelligence}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SelectedCharacter.Skills.Wisdom}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SelectedCharacter.Skills.Charisma}" VerticalAlignment="Center"/>
+            </UniformGrid>
+
+        </UniformGrid>
+
+        <UniformGrid Grid.Row="3">
+            <Button Command="{Binding CloseWindowCommand}">Done</Button>
+        </UniformGrid>
+    </Grid>
+</Window>

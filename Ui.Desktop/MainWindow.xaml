@@ -1,0 +1,160 @@
+﻿<Window x:Class="De.HsFlensburg.ClientApp002.Ui.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:De.HsFlensburg.ClientApp002.Ui.Desktop"
+        xmlns:viewModels="clr-namespace:De.HsFlensburg.ClientApp002.Logic.Ui.ViewModels;assembly=Logic.Ui"
+        mc:Ignorable="d"
+        Title="Character Manager"  
+        Width="400" 
+        Height="500"
+        >
+
+
+    <Window.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}" 
+                 Path="TheMainWindowViewModel"></Binding>
+    </Window.DataContext>
+    <Window.IsEnabled>
+        <!--Dummy Property-->
+        <Binding Source="{StaticResource MessageListener}" 
+                 Path="BindableProperty"></Binding>
+    </Window.IsEnabled>
+
+
+    <TabControl>
+        <TabItem Header="Characters">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="2">
+                    <Button Command="{Binding LoadCommand}">Load Data</Button>
+                    <Button Command="{Binding SaveCommand}">Save Data</Button>
+                </UniformGrid>
+
+                <DataGrid Grid.Row="1"
+                          Name="MyCharacterGrid"
+                          ItemsSource="{Binding Path=Root.Characters}" 
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionChanged="MyCharacterGrid_SelectionChanged">
+
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Alive}" Value="False">
+                                    <Setter Property="Foreground" Value="Gray"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Folk" Binding="{Binding Folk.Name}" />
+                        <DataGridTextColumn Header="Class" Binding="{Binding Role.Name}" />
+                        <DataGridTextColumn Header="Level" Binding="{Binding Role.Level}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <UniformGrid Grid.Row="2" Columns="2">
+                    <Button Command="{Binding OpenNewCharacterWindowCommand}">New Character</Button>
+                    <Button Command="{Binding OpenCharacterWindowCommand}">Open Character</Button>
+                    <Button Command="{Binding OpenEditCharacterWindowCommand}">Edit Character</Button>
+                    <Button Command="{Binding DeleteCharacterCommand}">Delete Character</Button>
+                </UniformGrid>
+            </Grid>
+        </TabItem>
+
+        
+        <TabItem Header="Groups">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="2">
+                    <Button Command="{Binding LoadCommand}">Load Data</Button>
+                    <Button Command="{Binding SaveCommand}">Save Data</Button>
+                </UniformGrid>
+
+                <DataGrid Grid.Row="1"
+                         Name="MyGroupGrid"
+                         ItemsSource="{Binding Path=Root.Groups}" 
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         SelectionMode="Single"
+                         SelectionChanged="MyGroupGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Members" Binding="{Binding Members.Count}" />
+                        <DataGridTextColumn Header="Names" Binding="{Binding MembersString}" />
+                        <DataGridTextColumn Header="Note" Binding="{Binding Note}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <UniformGrid Grid.Row="2" Columns="2">
+                    <Button Command="{Binding OpenNewGroupWindowCommand}">New Group</Button>
+                    <Button Command="{Binding OpenGroupWindowCommand}">Open Group</Button>
+                    <Button Command="{Binding OpenEditGroupWindowCommand}">Edit Group</Button>
+                    <Button Command="{Binding DeleteGroupCommand}">Delete Group</Button>
+                </UniformGrid>
+            </Grid>
+        </TabItem>
+
+
+        <TabItem Header="Other">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="2">
+                    <Button Command="{Binding LoadCommand}">Load Data</Button>
+                    <Button Command="{Binding SaveCommand}">Save Data</Button>
+                </UniformGrid>
+
+                <Label Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Left">Folk</Label>
+
+                <DataGrid Grid.Row="2"
+                         Name="MyFolkGrid"
+                         ItemsSource="{Binding Path=Root.Folks}" 
+                         AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Speed" Binding="{Binding Speed}" />
+                        <DataGridTextColumn Header="Ability" Binding="{Binding Ability.Name}" />
+                        <DataGridTextColumn Header="Effect" Binding="{Binding Ability.Effect}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Label Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Left">Classes</Label>
+
+                <DataGrid Grid.Row="4"
+                         Name="MyRoleGrid"
+                         ItemsSource="{Binding Path=Root.Roles}" 
+                         AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="Start Health" Binding="{Binding Health.MaxStarting}" />
+                        <DataGridTextColumn Header="Health/Level" Binding="{Binding Health.MaxPerLevel}" />
+                        <DataGridTextColumn Header="Abilities" IsReadOnly="True" 
+                                            Binding="{Binding AbilitiesString}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

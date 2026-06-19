@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6BBD7497-9076-463E-B906-1122A1EFC106}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>De.HsFlensburg.ClientApp002.Logic.Ui</RootNamespace>
+    <AssemblyName>Logic.Ui</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base\IViewModel.cs" />
+    <Compile Include="Base\ViewModelBase.cs" />
+    <Compile Include="Base\ViewModelSyncCollection.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseEditGroupWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseEditCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseNewCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseNewFolkWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseNewGroupWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseGroupWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenEditCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenEditGroupWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenGroupWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenNewCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenNewFolkWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\CloseWindowmessages\CloseNewRoleWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenCharacterWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenNewRoleWindowMessage.cs" />
+    <Compile Include="MessageBusMessages\OpenWindowMessages\OpenNewGroupWindowMessage.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RelayCommand.cs" />
+    <Compile Include="ViewModelLocator.cs" />
+    <Compile Include="ViewModels\EditCharacterWindowViewModel.cs" />
+    <Compile Include="ViewModels\GroupWindowViewModel.cs" />
+    <Compile Include="ViewModels\MainWindowViewModel.cs" />
+    <Compile Include="ViewModels\CharacterWindowViewModel.cs" />
+    <Compile Include="ViewModels\EditGroupWindowViewModel.cs" />
+    <Compile Include="ViewModels\NewRoleWindowViewModel.cs" />
+    <Compile Include="ViewModels\NewGroupWindowViewModel.cs" />
+    <Compile Include="ViewModels\NewFolkWindowViewModel.cs" />
+    <Compile Include="ViewModels\NewCharacterWindowViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\AbilityCollectionViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\GroupCollectionViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\FolkCollectionViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\ItemCollectionViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\RoleCollectionViewModel.cs" />
+    <Compile Include="Wrapper\AbilityViewModel.cs" />
+    <Compile Include="Wrapper\HealthViewModel.cs" />
+    <Compile Include="Wrapper\ItemViewModel.cs" />
+    <Compile Include="Wrapper\SkillsViewModel.cs" />
+    <Compile Include="Wrapper\RootViewModel.cs" />
+    <Compile Include="Wrapper\RoleViewModel.cs" />
+    <Compile Include="Wrapper\CharacterViewModel.cs" />
+    <Compile Include="Wrapper\CollectionViewModel\CharacterCollectionViewModel.cs" />
+    <Compile Include="Wrapper\FolkViewModel.cs" />
+    <Compile Include="Wrapper\GroupViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Business.Model\Business.Model.csproj">
+      <Project>{999b77c6-608b-4912-89c2-5e8468a2afdc}</Project>
+      <Name>Business.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Services.MessageBus\Services.MessageBus.csproj">
+      <Project>{0233F07A-13C0-4FBB-9AD2-35F1F4021908}</Project>
+      <Name>Services.MessageBus</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Services.PdfExport\Services.PdfExport.csproj">
+      <Project>{DDEC3179-6BD0-4BD6-8BC6-71F48EF52C35}</Project>
+      <Name>Services.PdfExport</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Services.SerializationService\Services.SerializationService.csproj">
+      <Project>{2d84cf6b-622d-407c-aaf6-cc96d70a095d}</Project>
+      <Name>Services.SerializationService</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
